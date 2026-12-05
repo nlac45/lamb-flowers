@@ -56,7 +56,7 @@
 
   // ---- fit stage to window ----
   function fit() {
-    const s = Math.min(innerWidth / 1100, innerHeight / 460) * 0.96;
+    const s = Math.min(Math.min(innerWidth * 0.96, 500) / 1100, innerHeight * 0.96 / 460);
     stage.style.transform = `scale(${s})`;
   }
   addEventListener('resize', fit); fit();
