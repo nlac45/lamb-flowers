@@ -8,12 +8,11 @@
   html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
   body {
     background: transparent;
-    display: flex; align-items: center; justify-content: center;
     font-family: system-ui, sans-serif;
   }
   #stage {
     position: relative; width: 1100px; height: 460px; flex: none;
-    transform-origin: center center;
+    transform-origin: 0 0; position: absolute; left: 0; top: 0;
   }
   .abs { position: absolute; left: 0; top: 0; }
   #puddle { left: 72px; top: 320px; width: 955px; height: 113px; display: block; }
@@ -64,9 +63,11 @@
     if (w === fitW && h === fitH) return;
     fitW = w; fitH = h;
     if (!w) return;
-    let s = Math.min(w * 0.96, 500) / 1100;
-    if (h) s = Math.min(s, h * 0.96 / 460);
-    stage.style.transform = `scale(${s})`;
+    // Laid out to match vine.png, which the blog's CSS puts behind this frame:
+    // the puddle sits where the red band of the vine drawing is.
+    const s = w * 0.00056046;
+    const tx = w * 0.24317 - 72 * s, ty = w * 0.12309 - 320 * s;
+    stage.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
   }
   addEventListener('resize', fit);
   addEventListener('load', fit);
