@@ -55,11 +55,24 @@
   const fx = document.getElementById('fx');
 
   // ---- fit stage to window ----
+  // Re-fit every frame and on resize: an embed can load at 0x0 and grow later
+  // without a resize event reaching the page.
+  let fitW = -1, fitH = -1;
   function fit() {
-    const s = Math.min(Math.min(innerWidth * 0.96, 500) / 1100, innerHeight * 0.96 / 460);
+    const w = document.documentElement.clientWidth || innerWidth;
+    const h = document.documentElement.clientHeight || innerHeight;
+    if (w === fitW && h === fitH) return;
+    fitW = w; fitH = h;
+    if (!w) return;
+    let s = Math.min(w * 0.96, 500) / 1100;
+    if (h) s = Math.min(s, h * 0.96 / 460);
     stage.style.transform = `scale(${s})`;
   }
-  addEventListener('resize', fit); fit();
+  addEventListener('resize', fit);
+  addEventListener('load', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(document.documentElement);
+  setInterval(fit, 500);
+  fit();
 
   // ---- stepping spots inside the puddle (stage coords) ----
   const PX = 72, PY = 320;
@@ -264,6 +277,7 @@
   }
 
   function tick(now) {
+    fit();
     const dt = Math.min(now - last, 50); last = now;
     if (!paused) {
       clock += dt; phaseT += dt;
