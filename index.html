@@ -12,13 +12,13 @@
     font-family: system-ui, sans-serif;
   }
   #stage {
-    position: relative; width: 1868px; height: 495px; flex: none;
+    position: relative; width: 1773px; height: 480px; flex: none;
     transform-origin: center center;
   }
   .abs { position: absolute; left: 0; top: 0; }
-  #base { left: 67.0px; top: 206.5px; width: 1675.0px; height: 271.0px; }
-  #fanL { left: 54.0px; top: 71.5px; width: 226.5px; height: 212.5px; transform-origin: 100% 100%; animation: fanL 4.2s ease-in-out infinite; }
-  #fanR { left: 1529.5px; top: 71.5px; width: 227.0px; height: 212.5px; transform-origin: 0% 100%; animation: fanR 4.2s ease-in-out infinite; }
+  #base { left: 48.2px; top: 206.5px; width: 1675.0px; height: 271.0px; }
+  #fanL { left: 35.2px; top: 71.5px; width: 226.5px; height: 212.5px; transform-origin: 100% 100%; animation: fanL 4.2s ease-in-out infinite; }
+  #fanR { left: 1510.8px; top: 71.5px; width: 227.0px; height: 212.5px; transform-origin: 0% 100%; animation: fanR 4.2s ease-in-out infinite; }
   @keyframes fanL { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
   @keyframes fanR { 0%,100% { transform: rotate(2deg); } 50% { transform: rotate(-2deg); } }
   .art { position: absolute; display: block; user-select: none; -webkit-user-drag: none; }
@@ -71,8 +71,8 @@
     if (w === fitW && h === fitH) return;
     fitW = w; fitH = h;
     if (!w) return;
-    let s = w / 1868;
-    if (h) s = Math.min(s, h / 495);
+    let s = w / 1773;
+    if (h) s = Math.min(s, h / 480);
     stage.style.transform = `scale(${s})`;
   }
   addEventListener('resize', fit);
@@ -82,7 +82,7 @@
   fit();
 
   // ---- stepping spots inside the puddle (stage coords) ----
-  const SPOTS = [[540, 284], [664, 294], [788, 293], [911, 299], [1035, 302], [1159, 305], [1282, 288]].map(([x, y]) => ({ x, y }));
+  const SPOTS = [[521, 284], [645, 294], [769, 293], [892, 299], [1016, 302], [1140, 305], [1264, 288]].map(([x, y]) => ({ x, y }));
 
   const LAMB_W = 160, LAMB_H = 160 * 229 / 213;
   const FOOT_DROP = 8;               // feet sink a little into the puddle
