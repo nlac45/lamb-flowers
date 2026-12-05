@@ -63,10 +63,10 @@
     if (w === fitW && h === fitH) return;
     fitW = w; fitH = h;
     if (!w) return;
-    // Laid out to match vine.png, which the blog's CSS puts behind this frame:
-    // the puddle sits where the red band of the vine drawing is.
-    const s = w * 0.00056046;
-    const tx = w * 0.24317 - 72 * s, ty = w * 0.12309 - 320 * s;
+    // Fit the drawn area (stage y 105..440: hop peak to puddle bottom), centred.
+    let s = w * 0.96 / 1100;
+    if (h) s = Math.min(s, h / 335);
+    const tx = (w - 1100 * s) / 2, ty = (h ? (h - 335 * s) / 2 : 0) - 105 * s;
     stage.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
   }
   addEventListener('resize', fit);
